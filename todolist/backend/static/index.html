@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>任务管理 · 和纸工坊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- =====  SIDEBAR  ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <h1>任务管理</h1>
+      <p class="sidebar-subtitle">和纸工坊</p>
+    </div>
+
+    <!-- 筛选区 -->
+    <section class="sidebar-section" id="filter-section">
+      <h2 class="section-label">筛选</h2>
+      <div class="filter-group">
+        <select id="filter-category">
+          <option value="">全部分类</option>
+        </select>
+        <select id="filter-tag">
+          <option value="">全部标签</option>
+        </select>
+        <select id="filter-status">
+          <option value="all">全部</option>
+          <option value="active">进行中</option>
+          <option value="completed">已完成</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 分类管理 -->
+    <section class="sidebar-section" id="category-management">
+      <h2 class="section-label">分类管理</h2>
+      <div class="category-form-row">
+        <input type="text" id="new-category-input" placeholder="新分类名称">
+        <button id="add-category-btn" title="添加">+</button>
+      </div>
+      <ul id="category-list"></ul>
+    </section>
+  </aside>
+
+  <!-- =====  MAIN CONTENT  ===== -->
+  <main class="main-content">
+
+    <!-- 新建任务栏 -->
+    <section id="new-todo-section">
+      <div class="new-todo-bar">
+        <input type="text" id="new-todo-input" placeholder="新的任务…">
+        <select id="category-select">
+          <option value="">无分类</option>
+        </select>
+        <input type="text" id="tag-input" placeholder="标签（英文逗号分隔）">
+        <button id="add-todo-btn">记录</button>
+      </div>
+    </section>
+
+    <!-- 任务列表 -->
+    <section id="todo-list-section">
+      <div class="section-header">
+        <h2 class="section-label">任务列表</h2>
+      </div>
+      <div id="todo-list"></div>
+      <div id="empty-state">
+        <div class="empty-state-content">
+          <p>静候笔墨</p>
+          <span>尚未添加任务</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+      <p>&copy; 2026 · 和纸工坊</p>
+    </footer>
+
+  </main>
+
+</div>
+
+<!-- =====  EDIT MODAL  ===== -->
+<dialog id="edit-modal">
+  <h3>编辑任务</h3>
+  <input type="text" id="edit-todo-input" placeholder="任务标题">
+  <select id="edit-category-select">
+    <option value="">无分类</option>
+  </select>
+  <div class="modal-actions">
+    <button id="save-edit-btn">保存</button>
+    <button id="cancel-edit-btn">取消</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
